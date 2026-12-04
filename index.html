@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HQ Game ࿐</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #ef4444;
+      --accent-soft: rgba(239, 68, 68, 0.12);
+      --border: rgba(15, 23, 42, 0.1);
+    }
+
+    body.dark {
+      --bg: #111318;
+      --surface: #1a1d24;
+      --surface-2: #242933;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f87171;
+      --accent-soft: rgba(248, 113, 113, 0.14);
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      font-style: italic;
+      color: var(--text);
+      letter-spacing: 0.3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .brand-ornament {
+      color: var(--accent);
+      font-style: normal;
+      font-weight: 700;
+      margin-inline-end: 2px;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    button.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .promo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .promo-card {
+      aspect-ratio: 2 / 3;
+      border-radius: 14px;
+      background: linear-gradient(160deg, var(--surface-2), var(--accent-soft));
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .welcome-box {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .welcome-box h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      font-style: italic;
+      margin-bottom: 4px;
+    }
+
+    .welcome-box p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .search-row {
+      margin-bottom: 14px;
+    }
+
+    .search-row input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-row input:focus {
+      border-color: var(--accent);
+    }
+
+    .cats {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 0 12px;
+    }
+
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .shelf {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .game-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .game-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .shelf .game-card {
+      min-width: 150px;
+      max-width: 150px;
+      flex-shrink: 0;
+    }
+
+    .game-cover {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      background: var(--surface-2);
+      display: block;
+    }
+
+    .game-info {
+      padding: 10px;
+    }
+
+    .game-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .game-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      transform: translateY(14px) scale(0.97);
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-cover {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 12px;
+      background: var(--surface-2);
+      margin-bottom: 12px;
+    }
+
+    .modal-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 10px 0 16px;
+    }
+
+    .download-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 11px 14px;
+      border-radius: 12px;
+    }
+
+    footer {
+      margin-top: 32px;
+      padding: 20px 16px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+
+    footer .f-brand {
+      font-size: 1.15rem;
+      font-weight: 800;
+      font-style: italic;
+      margin-bottom: 4px;
+    }
+
+    footer .f-sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+    }
+
+    footer .f-author {
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <svg width="38" height="38" viewBox="0 0 64 64" fill="none" aria-label="HQ Game Scorpion Logo">
+          <path d="M32 10L36 22L48 16L42 29L54 33L41 38L46 50L32 42L18 50L23 38L10 33L22 29L16 16L28 22L32 10Z" fill="#ef4444" stroke="#111318" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M46 18C54 14 59 18 57 25C55 30 49 31 45 29" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M18 18C10 14 5 18 7 25C9 30 15 31 19 29" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="32" cy="31" r="4" fill="#ffffff"/>
+        </svg>
+        <div>
+          <div class="brand-title"><span class="brand-ornament">࿐</span><span>HQ Game</span></div>
+          <div class="brand-sub" id="headerSub">العاب بليستيشن و العاب هاتف</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="langBtn" type="button">EN</button>
+        <button id="themeBtn" type="button">🌙</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="promo-grid">
+        <div class="promo-card">HQ Game</div>
+        <div class="promo-card">HQ Game</div>
+        <div class="promo-card">HQ Game</div>
+      </div>
+
+      <div class="welcome-box">
+        <h1 id="welcomeTitle"><span class="brand-ornament">࿐</span> HQ Game</h1>
+        <p id="welcomeSub">العاب بليستيشن و العاب هاتف</p>
+      </div>
+
+      <div class="search-row">
+        <input id="searchInput" type="search" placeholder="ابحث عن لعبة..." />
+      </div>
+
+      <div class="cats">
+        <button id="catPs4" class="cat-btn active" data-cat="Ps4" type="button">Ps4</button>
+        <button id="catAndroid" class="cat-btn" data-cat="Android" type="button">Android</button>
+      </div>
+    </section>
+
+    <div class="section-header">
+      <h2 id="shelfTitle">مختارات سريعة</h2>
+    </div>
+    <div id="shelfContainer" class="shelf"></div>
+
+    <div class="section-header">
+      <h2 id="gridTitle">الألعاب</h2>
+    </div>
+    <div id="gamesContainer" class="games-grid"></div>
+
+    <footer>
+      <div class="f-brand">HQ Game</div>
+      <div class="f-sub" id="footerSub">العاب بليستيشن و العاب هاتف</div>
+      <div class="f-author" id="footerAuthor">المهندس حسنين قاسم</div>
+    </footer>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-top">
+        <strong id="modalTitle"></strong>
+        <button id="closeModalBtn" type="button">✕</button>
+      </div>
+      <img id="modalCover" class="modal-cover" src="" alt="" />
+      <div class="game-meta">
+        <span id="modalCat"></span>
+        <span id="modalSize"></span>
+      </div>
+      <p id="modalDesc" class="modal-desc"></p>
+      <a id="modalDownload" class="download-btn" href="#" target="_blank" rel="noopener noreferrer">تحميل عبر MediaFire</a>
+    </div>
+  </div>
+
+  <script>
+    // أضف ألعابك هنا لاحقاً بنفس الترتيب
+    const GAMES = [];
+
+    const I18N = {
+      ar: {
+        dir: "rtl",
+        lang: "ar",
+        toggleLang: "EN",
+        sub: "العاب بليستيشن و العاب هاتف",
+        search: "ابحث عن لعبة...",
+        shelf: "مختارات سريعة",
+        grid: "الألعاب",
+        empty: "لا توجد ألعاب مضافة بعد في هذا القسم.",
+        download: "تحميل عبر MediaFire",
+        author: "المهندس حسنين قاسم"
+      },
+      en: {
+        dir: "ltr",
+        lang: "en",
+        toggleLang: "AR",
+        sub: "PlayStation Games & Phone Games",
+        search: "Search for a game...",
+        shelf: "Quick Picks",
+        grid: "Games",
+        empty: "No games added yet in this category.",
+        download: "Download via MediaFire",
+        author: "Eng. Hassanein Qasim"
+      }
+    };
+
+    let currentLang = localStorage.getItem("hq_lang") || "ar";
+    let currentTheme = localStorage.getItem("hq_theme") || "light";
+    let currentCat = "Ps4";
+    let searchQuery = "";
+
+    const langBtn = document.getElementById("langBtn");
+    const themeBtn = document.getElementById("themeBtn");
+    const searchInput = document.getElementById("searchInput");
+    const catButtons = document.querySelectorAll(".cat-btn");
+    const shelfContainer = document.getElementById("shelfContainer");
+    const gamesContainer = document.getElementById("gamesContainer");
+
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalCover = document.getElementById("modalCover");
+    const modalCat = document.getElementById("modalCat");
+    const modalSize = document.getElementById("modalSize");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalDownload = document.getElementById("modalDownload");
+
+    function applyTheme() {
+      document.body.classList.toggle("dark", currentTheme === "dark");
+      themeBtn.textContent = currentTheme === "dark" ? "☀️" : "🌙";
+      localStorage.setItem("hq_theme", currentTheme);
+    }
+
+    function applyLang() {
+      const t = I18N[currentLang];
+      document.documentElement.lang = t.lang;
+      document.documentElement.dir = t.dir;
+      langBtn.textContent = t.toggleLang;
+      document.getElementById("headerSub").textContent = t.sub;
+      document.getElementById("welcomeSub").textContent = t.sub;
+      document.getElementById("footerSub").textContent = t.sub;
+      document.getElementById("footerAuthor").textContent = t.author;
+      searchInput.placeholder = t.search;
+      document.getElementById("shelfTitle").textContent = t.shelf;
+      document.getElementById("gridTitle").textContent = t.grid;
+      modalDownload.textContent = t.download;
+      localStorage.setItem("hq_lang", currentLang);
+      renderGames();
+    }
+
+    function openModal(game) {
+      modalTitle.textContent = game.title;
+      modalCover.src = game.cover || "";
+      modalCover.alt = game.title;
+      modalCat.textContent = game.category;
+      modalSize.textContent = game.size || "";
+      modalDesc.textContent = game.desc || "";
+      modalDownload.href = game.url || "#";
+      modalBackdrop.classList.add("open");
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+    }
+
+    function renderGames() {
+      const t = I18N[currentLang];
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = GAMES.filter((g) => {
+        const matchCat = g.category === currentCat;
+        const matchSearch = !q || (g.title && g.title.toLowerCase().includes(q));
+        return matchCat && matchSearch;
+      });
+
+      shelfContainer.innerHTML = "";
+      gamesContainer.innerHTML = "";
+
+      if (filtered.length === 0) {
+        shelfContainer.innerHTML = `<div class="empty-state" style="width:100%">${t.empty}</div>`;
+        gamesContainer.innerHTML = `<div class="empty-state" style="grid-column:1/-1">${t.empty}</div>`;
+        return;
+      }
+
+      filtered.slice(0, 6).forEach((game) => {
+        const card = document.createElement("div");
+        card.className = "game-card";
+        card.innerHTML = `
+          <img class="game-cover" src="${game.cover || ""}" alt="${game.title}" />
+          <div class="game-info">
+            <div class="game-title">${game.title}</div>
+            <div class="game-meta"><span>${game.category}</span><span>${game.size || ""}</span></div>
+          </div>
+        `;
+        card.addEventListener("click", () => openModal(game));
+        shelfContainer.appendChild(card);
+      });
+
+      filtered.forEach((game) => {
+        const card = document.createElement("div");
+        card.className = "game-card";
+        card.innerHTML = `
+          <img class="game-cover" src="${game.cover || ""}" alt="${game.title}" />
+          <div class="game-info">
+            <div class="game-title">${game.title}</div>
+            <div class="game-meta"><span>${game.category}</span><span>${game.size || ""}</span></div>
+          </div>
+        `;
+        card.addEventListener("click", () => openModal(game));
+        gamesContainer.appendChild(card);
+      });
+    }
+
+    langBtn.addEventListener("click", () => {
+      currentLang = currentLang === "ar" ? "en" : "ar";
+      applyLang();
+    });
+
+    themeBtn.addEventListener("click", () => {
+      currentTheme = currentTheme === "light" ? "dark" : "light";
+      applyTheme();
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderGames();
+    });
+
+    catButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        catButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.cat;
+        renderGames();
+      });
+    });
+
+    closeModalBtn.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    applyTheme();
+    applyLang();
+  </script>
+</body>
+</html>
