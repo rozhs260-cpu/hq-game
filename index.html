@@ -137,12 +137,15 @@
       border-radius: 14px;
       background: linear-gradient(160deg, var(--surface-2), var(--accent-soft));
       border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      color: var(--muted);
-      font-size: 0.9rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .promo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .welcome-box {
@@ -393,9 +396,15 @@
 
     <section class="hero">
       <div class="promo-grid">
-        <div class="promo-card">HQ Game</div>
-        <div class="promo-card">HQ Game</div>
-        <div class="promo-card">HQ Game</div>
+        <div class="promo-card">
+          <img src="./cover1.jpg" alt="HQ Game Cover Right" />
+        </div>
+        <div class="promo-card">
+          <img src="./cover1.jpg" alt="HQ Game Cover Center" />
+        </div>
+        <div class="promo-card">
+          <img src="./cover3.jpg" alt="HQ Game Cover Left" />
+        </div>
       </div>
 
       <div class="welcome-box">
