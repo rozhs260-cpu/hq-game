@@ -302,11 +302,21 @@
 
     .modal-cover {
       width: 100%;
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 3 / 4;
+      max-height: 300px;
       object-fit: cover;
       border-radius: 12px;
       background: var(--surface-2);
       margin-bottom: 12px;
+    }
+
+    .modal-details {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
     .modal-desc {
@@ -410,8 +420,8 @@
       </div>
 
       <div class="cats">
-        <button id="catPs4" class="cat-btn active" data-cat="Ps4" type="button">Ps4</button>
-        <button id="catAndroid" class="cat-btn" data-cat="Android" type="button">Android</button>
+        <button id="catPs4" class="cat-btn" data-cat="Ps4" type="button">Ps4</button>
+        <button id="catAndroid" class="cat-btn active" data-cat="Android" type="button">Android</button>
       </div>
     </section>
 
@@ -443,6 +453,7 @@
         <span id="modalCat"></span>
         <span id="modalSize"></span>
       </div>
+      <div id="modalDetails" class="modal-details"></div>
       <p id="modalDesc" class="modal-desc"></p>
       <a id="modalDownload" class="download-btn" href="#">تحميل اللعبة</a>
       <div id="statusNote" class="status-note"></div>
@@ -450,7 +461,59 @@
   </div>
 
   <script>
-    const GAMES = [];
+    // اترك الحقول الفارغة أو أضف قيمها لاحقاً؛ وابقِ url فارغاً "" مبدئياً
+    const GAMES = [
+      {
+        title: "BLACK",
+        category: "Android",
+        size: "،",
+        downloads: "،",
+        devices: "،",
+        cover: "./an1.jpg",
+        desc: "،",
+        url: ""
+      },
+      {
+        title: "Call of Duty: Black Ops",
+        category: "Android",
+        size: "،",
+        downloads: "،",
+        devices: "،",
+        cover: "./an2.jpg",
+        desc: "،",
+        url: ""
+      },
+      {
+        title: "Call of Duty: Black Ops II",
+        category: "Android",
+        size: "،",
+        downloads: "،",
+        devices: "،",
+        cover: "./an3.jpg",
+        desc: "،",
+        url: ""
+      },
+      {
+        title: "Tomb Raider",
+        category: "Android",
+        size: "،",
+        downloads: "،",
+        devices: "،",
+        cover: "./an4.jpg",
+        desc: "،",
+        url: ""
+      },
+      {
+        title: "Call of Duty: Modern Warfare 3",
+        category: "Android",
+        size: "،",
+        downloads: "،",
+        devices: "،",
+        cover: "./an5.jpg",
+        desc: "،",
+        url: ""
+      }
+    ];
 
     const I18N = {
       ar: {
@@ -462,6 +525,9 @@
         shelf: "مختارات سريعة",
         grid: "الألعاب",
         empty: "لا توجد ألعاب مضافة بعد في هذا القسم.",
+        sizeLabel: "المساحة",
+        downloadsLabel: "التنزيلات",
+        devicesLabel: "الأجهزة",
         download: "تحميل اللعبة",
         noLink: "الرابط لم يُضف بعد، سيتم توفيره قريباً.",
         author: "المهندس حسنين قاسم"
@@ -475,6 +541,9 @@
         shelf: "Quick Picks",
         grid: "Games",
         empty: "No games added yet in this category.",
+        sizeLabel: "Size",
+        downloadsLabel: "Downloads",
+        devicesLabel: "Devices",
         download: "Download Game",
         noLink: "Download link is not added yet; coming soon.",
         author: "Eng. Hassanein Qasim"
@@ -483,7 +552,7 @@
 
     let currentLang = localStorage.getItem("hq_lang") || "ar";
     let currentTheme = localStorage.getItem("hq_theme") || "light";
-    let currentCat = "Ps4";
+    let currentCat = "Android";
     let searchQuery = "";
     let selectedGame = null;
 
@@ -500,7 +569,155 @@
     const modalCover = document.getElementById("modalCover");
     const modalCat = document.getElementById("modalCat");
     const modalSize = document.getElementById("modalSize");
+    const modalDetails = document.getElementById("modalDetails");
     const modalDesc = document.getElementById("modalDesc");
     const modalDownload = document.getElementById("modalDownload");
-    const status
-    
+    const statusNote = document.getElementById("statusNote");
+
+    function applyTheme() {
+      document.body.classList.toggle("dark", currentTheme === "dark");
+      themeBtn.textContent = currentTheme === "dark" ? "☀️" : "🌙";
+      localStorage.setItem("hq_theme", currentTheme);
+    }
+
+    function applyLang() {
+      const t = I18N[currentLang];
+      document.documentElement.lang = t.lang;
+      document.documentElement.dir = t.dir;
+      langBtn.textContent = t.toggleLang;
+      document.getElementById("headerSub").textContent = t.sub;
+      document.getElementById("welcomeSub").textContent = t.sub;
+      document.getElementById("footerSub").textContent = t.sub;
+      document.getElementById("footerAuthor").textContent = t.author;
+      searchInput.placeholder = t.search;
+      document.getElementById("shelfTitle").textContent = t.shelf;
+      document.getElementById("gridTitle").textContent = t.grid;
+      modalDownload.textContent = t.download;
+      localStorage.setItem("hq_lang", currentLang);
+      renderGames();
+    }
+
+    function openModal(game) {
+      selectedGame = game;
+      const t = I18N[currentLang];
+      modalTitle.textContent = game.title;
+      modalCover.src = game.cover || "";
+      modalCover.alt = game.title;
+      modalCat.textContent = game.category;
+      modalSize.textContent = `${t.sizeLabel}: ${game.size || "،"}`;
+      modalDetails.innerHTML = `
+        <div>${t.downloadsLabel}: ${game.downloads || "،"}</div>
+        <div>${t.devicesLabel}: ${game.devices || "،"}</div>
+      `;
+      modalDesc.textContent = game.desc && game.desc !== "،" ? game.desc : "";
+      modalDownload.textContent = t.download;
+      statusNote.textContent = "";
+
+      if (game.url && game.url.trim() !== "") {
+        modalDownload.href = game.url;
+        modalDownload.target = "_blank";
+        modalDownload.rel = "noopener noreferrer";
+      } else {
+        modalDownload.removeAttribute("href");
+        modalDownload.removeAttribute("target");
+        modalDownload.removeAttribute("rel");
+      }
+
+      modalBackdrop.classList.add("open");
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+      statusNote.textContent = "";
+      selectedGame = null;
+    }
+
+    modalDownload.addEventListener("click", (e) => {
+      if (!selectedGame || !selectedGame.url || selectedGame.url.trim() === "") {
+        e.preventDefault();
+        statusNote.textContent = I18N[currentLang].noLink;
+      }
+    });
+
+    function renderGames() {
+      const t = I18N[currentLang];
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = GAMES.filter((g) => {
+        const matchCat = g.category === currentCat;
+        const matchSearch = !q || (g.title && g.title.toLowerCase().includes(q));
+        return matchCat && matchSearch;
+      });
+
+      shelfContainer.innerHTML = "";
+      gamesContainer.innerHTML = "";
+
+      if (filtered.length === 0) {
+        shelfContainer.innerHTML = `<div class="empty-state" style="width:100%">${t.empty}</div>`;
+        gamesContainer.innerHTML = `<div class="empty-state" style="grid-column:1/-1">${t.empty}</div>`;
+        return;
+      }
+
+      filtered.slice(0, 6).forEach((game) => {
+        const card = document.createElement("div");
+        card.className = "game-card";
+        card.innerHTML = `
+          <img class="game-cover" src="${game.cover || ""}" alt="${game.title}" />
+          <div class="game-info">
+            <div class="game-title">${game.title}</div>
+            <div class="game-meta"><span>${game.category}</span><span>${t.sizeLabel}: ${game.size || "،"}</span></div>
+          </div>
+        `;
+        card.addEventListener("click", () => openModal(game));
+        shelfContainer.appendChild(card);
+      });
+
+      filtered.forEach((game) => {
+        const card = document.createElement("div");
+        card.className = "game-card";
+        card.innerHTML = `
+          <img class="game-cover" src="${game.cover || ""}" alt="${game.title}" />
+          <div class="game-info">
+            <div class="game-title">${game.title}</div>
+            <div class="game-meta"><span>${game.category}</span><span>${t.sizeLabel}: ${game.size || "،"}</span></div>
+          </div>
+        `;
+        card.addEventListener("click", () => openModal(game));
+        gamesContainer.appendChild(card);
+      });
+    }
+
+    langBtn.addEventListener("click", () => {
+      currentLang = currentLang === "ar" ? "en" : "ar";
+      applyLang();
+    });
+
+    themeBtn.addEventListener("click", () => {
+      currentTheme = currentTheme === "light" ? "dark" : "light";
+      applyTheme();
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderGames();
+    });
+
+    catButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        catButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.cat;
+        renderGames();
+      });
+    });
+
+    closeModalBtn.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    applyTheme();
+    applyLang();
+  </script>
+</body>
+</html>
