@@ -13,7 +13,7 @@
       --muted: #64748b;
       --accent: #ef4444;
       --accent-soft: rgba(239, 68, 68, 0.12);
-      --border: rgba(15, 23, 42, 0.1);
+      --border: rgba(15, 23, 42, 0.12);
     }
 
     body.dark {
@@ -24,14 +24,13 @@
       --muted: #94a3b8;
       --accent: #f87171;
       --accent-soft: rgba(248, 113, 113, 0.14);
-      --border: rgba(255, 255, 255, 0.1);
+      --border: rgba(255, 255, 255, 0.12);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
     }
 
     body {
@@ -71,7 +70,6 @@
       font-weight: 800;
       font-style: italic;
       color: var(--text);
-      letter-spacing: 0.3px;
     }
 
     .brand-sub {
@@ -83,7 +81,6 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
     }
 
     button {
@@ -94,11 +91,7 @@
       padding: 8px 12px;
       border-radius: 10px;
       font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    button:hover {
-      border-color: var(--accent);
+      font-weight: 700;
     }
 
     button.active {
@@ -128,7 +121,6 @@
       background: linear-gradient(160deg, var(--surface-2), var(--accent-soft));
       border: 1px solid var(--border);
       overflow: hidden;
-      position: relative;
     }
 
     .promo-card img {
@@ -155,11 +147,10 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      margin-top: 4px;
+      margin: 4px 0;
       color: var(--accent);
       font-size: 0.95rem;
       font-weight: 700;
-      opacity: 0.85;
     }
 
     .side-emblem::before,
@@ -190,10 +181,6 @@
       outline: none;
     }
 
-    .search-row input:focus {
-      border-color: var(--accent);
-    }
-
     .cats {
       display: flex;
       gap: 10px;
@@ -202,9 +189,6 @@
     }
 
     .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       margin: 18px 0 12px;
     }
 
@@ -235,11 +219,6 @@
       cursor: pointer;
       display: flex;
       flex-direction: column;
-    }
-
-    .game-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent);
     }
 
     .shelf .game-card {
@@ -279,7 +258,7 @@
 
     .empty-state {
       text-align: center;
-      padding: 28px 16px;
+      padding: 24px 16px;
       background: var(--surface);
       border: 1px dashed var(--border);
       border-radius: 16px;
@@ -287,7 +266,6 @@
       font-size: 0.92rem;
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -313,11 +291,6 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 18px;
-      transform: translateY(14px) scale(0.97);
-    }
-
-    .modal-backdrop.open .modal-card {
-      transform: translateY(0) scale(1);
     }
 
     .modal-top {
@@ -352,10 +325,6 @@
       font-weight: 700;
       padding: 11px 14px;
       border-radius: 12px;
-    }
-
-    .download-btn.pending {
-      opacity: 0.85;
     }
 
     .status-note {
@@ -402,4 +371,136 @@
         <svg width="38" height="38" viewBox="0 0 64 64" fill="none" aria-label="HQ Game Scorpion Logo">
           <path d="M32 10L36 22L48 16L42 29L54 33L41 38L46 50L32 42L18 50L23 38L10 33L22 29L16 16L28 22L32 10Z" fill="#ef4444" stroke="#111318" stroke-width="2.5" stroke-linejoin="round"/>
           <path d="M46 18C54 14 59 18 57 25C55 30 49 31 45 29" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
-          
+          <path d="M18 18C10 14 5 18 7 25C9 30 15 31 19 29" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="32" cy="31" r="4" fill="#ffffff"/>
+        </svg>
+        <div>
+          <div class="brand-title">HQ Game</div>
+          <div class="brand-sub" id="headerSub">العاب بليستيشن و العاب هاتف</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="langBtn" type="button">EN</button>
+        <button id="themeBtn" type="button">🌙</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="promo-grid">
+        <div class="promo-card">
+          <img src="./cover1.jpg" alt="HQ Game Cover 1" />
+        </div>
+        <div class="promo-card">
+          <img src="./cover2.jpg" alt="HQ Game Cover 2" />
+        </div>
+        <div class="promo-card">
+          <img src="./cover3.jpg" alt="HQ Game Cover 3" />
+        </div>
+      </div>
+
+      <div class="welcome-box">
+        <h1 id="welcomeTitle">HQ Game</h1>
+        <div class="side-emblem" aria-hidden="true">࿐</div>
+        <p id="welcomeSub">العاب بليستيشن و العاب هاتف</p>
+      </div>
+
+      <div class="search-row">
+        <input id="searchInput" type="search" placeholder="ابحث عن لعبة..." />
+      </div>
+
+      <div class="cats">
+        <button id="catPs4" class="cat-btn active" data-cat="Ps4" type="button">Ps4</button>
+        <button id="catAndroid" class="cat-btn" data-cat="Android" type="button">Android</button>
+      </div>
+    </section>
+
+    <div class="section-header">
+      <h2 id="shelfTitle">مختارات سريعة</h2>
+    </div>
+    <div id="shelfContainer" class="shelf"></div>
+
+    <div class="section-header">
+      <h2 id="gridTitle">الألعاب</h2>
+    </div>
+    <div id="gamesContainer" class="games-grid"></div>
+
+    <footer>
+      <div class="f-brand">HQ Game</div>
+      <div class="f-sub" id="footerSub">العاب بليستيشن و العاب هاتف</div>
+      <div class="f-author" id="footerAuthor">المهندس حسنين قاسم</div>
+    </footer>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-top">
+        <strong id="modalTitle"></strong>
+        <button id="closeModalBtn" type="button">✕</button>
+      </div>
+      <img id="modalCover" class="modal-cover" src="" alt="" />
+      <div class="game-meta">
+        <span id="modalCat"></span>
+        <span id="modalSize"></span>
+      </div>
+      <p id="modalDesc" class="modal-desc"></p>
+      <a id="modalDownload" class="download-btn" href="#">تحميل اللعبة</a>
+      <div id="statusNote" class="status-note"></div>
+    </div>
+  </div>
+
+  <script>
+    const GAMES = [];
+
+    const I18N = {
+      ar: {
+        dir: "rtl",
+        lang: "ar",
+        toggleLang: "EN",
+        sub: "العاب بليستيشن و العاب هاتف",
+        search: "ابحث عن لعبة...",
+        shelf: "مختارات سريعة",
+        grid: "الألعاب",
+        empty: "لا توجد ألعاب مضافة بعد في هذا القسم.",
+        download: "تحميل اللعبة",
+        noLink: "الرابط لم يُضف بعد، سيتم توفيره قريباً.",
+        author: "المهندس حسنين قاسم"
+      },
+      en: {
+        dir: "ltr",
+        lang: "en",
+        toggleLang: "AR",
+        sub: "PlayStation Games & Phone Games",
+        search: "Search for a game...",
+        shelf: "Quick Picks",
+        grid: "Games",
+        empty: "No games added yet in this category.",
+        download: "Download Game",
+        noLink: "Download link is not added yet; coming soon.",
+        author: "Eng. Hassanein Qasim"
+      }
+    };
+
+    let currentLang = localStorage.getItem("hq_lang") || "ar";
+    let currentTheme = localStorage.getItem("hq_theme") || "light";
+    let currentCat = "Ps4";
+    let searchQuery = "";
+    let selectedGame = null;
+
+    const langBtn = document.getElementById("langBtn");
+    const themeBtn = document.getElementById("themeBtn");
+    const searchInput = document.getElementById("searchInput");
+    const catButtons = document.querySelectorAll(".cat-btn");
+    const shelfContainer = document.getElementById("shelfContainer");
+    const gamesContainer = document.getElementById("gamesContainer");
+
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalCover = document.getElementById("modalCover");
+    const modalCat = document.getElementById("modalCat");
+    const modalSize = document.getElementById("modalSize");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalDownload = document.getElementById("modalDownload");
+    const status
+    
