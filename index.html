@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HQ Game ࿐</title>
+  <title>HQ Game</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -72,16 +72,6 @@
       font-style: italic;
       color: var(--text);
       letter-spacing: 0.3px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .brand-ornament {
-      color: var(--accent);
-      font-style: normal;
-      font-weight: 700;
-      margin-inline-end: 2px;
     }
 
     .brand-sub {
@@ -158,6 +148,26 @@
       font-weight: 800;
       font-style: italic;
       margin-bottom: 4px;
+    }
+
+    .side-emblem {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+      color: var(--accent);
+      font-size: 0.95rem;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+
+    .side-emblem::before,
+    .side-emblem::after {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--border);
     }
 
     .welcome-box p {
@@ -334,6 +344,7 @@
 
     .download-btn {
       display: block;
+      width: 100%;
       text-align: center;
       text-decoration: none;
       background: var(--accent);
@@ -341,6 +352,18 @@
       font-weight: 700;
       padding: 11px 14px;
       border-radius: 12px;
+    }
+
+    .download-btn.pending {
+      opacity: 0.85;
+    }
+
+    .status-note {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--accent);
+      text-align: center;
+      min-height: 20px;
     }
 
     footer {
@@ -383,7 +406,7 @@
           <circle cx="32" cy="31" r="4" fill="#ffffff"/>
         </svg>
         <div>
-          <div class="brand-title"><span class="brand-ornament">࿐</span><span>HQ Game</span></div>
+          <div class="brand-title">HQ Game</div>
           <div class="brand-sub" id="headerSub">العاب بليستيشن و العاب هاتف</div>
         </div>
       </div>
@@ -408,7 +431,8 @@
       </div>
 
       <div class="welcome-box">
-        <h1 id="welcomeTitle"><span class="brand-ornament">࿐</span> HQ Game</h1>
+        <h1 id="welcomeTitle">HQ Game</h1>
+        <div class="side-emblem" aria-hidden="true">࿐</div>
         <p id="welcomeSub">العاب بليستيشن و العاب هاتف</p>
       </div>
 
@@ -451,13 +475,38 @@
         <span id="modalSize"></span>
       </div>
       <p id="modalDesc" class="modal-desc"></p>
-      <a id="modalDownload" class="download-btn" href="#" target="_blank" rel="noopener noreferrer">تحميل عبر MediaFire</a>
+      <a id="modalDownload" class="download-btn" href="#">تحميل اللعبة</a>
+      <div id="statusNote" class="status-note"></div>
     </div>
   </div>
 
   <script>
-    // أضف ألعابك هنا لاحقاً بنفس الترتيب
-    const GAMES = [];
+    const GAMES = [
+      {
+        title: "Call of Duty: Modern Warfare II",
+        category: "Ps4",
+        size: "40 GB",
+        cover: "./cover1.jpg",
+        desc: "نسخة بليستيشن 4 مع عرض كامل للتفاصيل والمساحة؛ الرابط سيُضاف قريباً.",
+        url: ""
+      },
+      {
+        title: "Ghost of Yōtei",
+        category: "Ps4",
+        size: "10 GB",
+        cover: "./cover2.jpg",
+        desc: "بطاقة لعبة بواجهة مرتبة وحجم موضح، والرابط جاهز للإضافة لاحقاً.",
+        url: ""
+      },
+      {
+        title: "Grand Theft Auto VI",
+        category: "Android",
+        size: "10 GB",
+        cover: "./cover3.jpg",
+        desc: "تجربة عرض الألعاب ضمن قسم الهاتف مع إظهار المساحة وزر التحميل.",
+        url: ""
+      }
+    ];
 
     const I18N = {
       ar: {
@@ -469,7 +518,8 @@
         shelf: "مختارات سريعة",
         grid: "الألعاب",
         empty: "لا توجد ألعاب مضافة بعد في هذا القسم.",
-        download: "تحميل عبر MediaFire",
+        download: "تحميل اللعبة",
+        noLink: "الرابط لم يُضف بعد، سيتم توفيره قريباً.",
         author: "المهندس حسنين قاسم"
       },
       en: {
@@ -481,7 +531,8 @@
         shelf: "Quick Picks",
         grid: "Games",
         empty: "No games added yet in this category.",
-        download: "Download via MediaFire",
+        download: "Download Game",
+        noLink: "Download link is not added yet; coming soon.",
         author: "Eng. Hassanein Qasim"
       }
     };
@@ -490,6 +541,7 @@
     let currentTheme = localStorage.getItem("hq_theme") || "light";
     let currentCat = "Ps4";
     let searchQuery = "";
+    let selectedGame = null;
 
     const langBtn = document.getElementById("langBtn");
     const themeBtn = document.getElementById("themeBtn");
@@ -506,6 +558,7 @@
     const modalSize = document.getElementById("modalSize");
     const modalDesc = document.getElementById("modalDesc");
     const modalDownload = document.getElementById("modalDownload");
+    const statusNote = document.getElementById("statusNote");
 
     function applyTheme() {
       document.body.classList.toggle("dark", currentTheme === "dark");
@@ -531,19 +584,44 @@
     }
 
     function openModal(game) {
+      selectedGame = game;
+      const t = I18N[currentLang];
       modalTitle.textContent = game.title;
       modalCover.src = game.cover || "";
       modalCover.alt = game.title;
       modalCat.textContent = game.category;
       modalSize.textContent = game.size || "";
       modalDesc.textContent = game.desc || "";
-      modalDownload.href = game.url || "#";
+      modalDownload.textContent = t.download;
+      statusNote.textContent = "";
+
+      if (game.url && game.url.trim() !== "") {
+        modalDownload.href = game.url;
+        modalDownload.target = "_blank";
+        modalDownload.rel = "noopener noreferrer";
+        modalDownload.classList.remove("pending");
+      } else {
+        modalDownload.removeAttribute("href");
+        modalDownload.removeAttribute("target");
+        modalDownload.removeAttribute("rel");
+        modalDownload.classList.add("pending");
+      }
+
       modalBackdrop.classList.add("open");
     }
 
     function closeModal() {
       modalBackdrop.classList.remove("open");
+      statusNote.textContent = "";
+      selectedGame = null;
     }
+
+    modalDownload.addEventListener("click", (e) => {
+      if (!selectedGame || !selectedGame.url || selectedGame.url.trim() === "") {
+        e.preventDefault();
+        statusNote.textContent = I18N[currentLang].noLink;
+      }
+    });
 
     function renderGames() {
       const t = I18N[currentLang];
